@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.node.json",
+
+  "include": ["./src/**/*.ts", "./src/**/*.tsx"],
+  "exclude": ["**/node_modules", "**/*.test.ts"],
+
+  "compilerOptions": {
+    "outDir": "./dist",
+    "inlineSources": true
+  },
+  "references": [
+    { "path": "../../packages/cache" },
+    { "path": "../../packages/database" },
+    { "path": "../../packages/types" },
+    { "path": "../../packages/utils" }
+  ]
+}

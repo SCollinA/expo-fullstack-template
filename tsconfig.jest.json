@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node16",
+    "esModuleInterop": true
+  },
+  "include": [
+    "jest.setup.node.ts",
+    "jest.setup.react.ts",
+    "packages/**/*.ts",
+    "packages/**/*.tsx",
+    "projects/**/*.ts",
+    "projects/**/*.tsx"
+  ],
+  "exclude": ["**/*.d.ts", "node_modules", "dist"]
+}

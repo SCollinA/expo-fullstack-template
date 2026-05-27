@@ -1,0 +1,39 @@
+{
+  "name": "@acme/database",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "description": "Template workspace package.",
+  "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": "20.19.4",
+    "pnpm": "10.28.1"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --build",
+    "clean": "rm -rf dist && tsc --build --clean",
+    "dev": "tsc --watch",
+    "nuke": "rm -rf node_modules",
+    "migrate": "node-pg-migrate --no-reject-unauthorized",
+    "migrate:dev": "dotenv -e ../../projects/api/.env -- pnpm migrate",
+    "migrate:create": "node-pg-migrate create",
+    "seed-db": "node-pg-migrate --no-reject-unauthorized --migrations-dir seeds --migrations-table seeds"
+  },
+  "dependencies": {
+    "@acme/types": "workspace:*",
+    "@acme/utils": "workspace:*",
+    "node-pg-migrate": "8.0.4",
+    "pg": "8.18.0"
+  },
+  "devDependencies": {
+    "@types/pg": "8.16.0",
+    "dotenv-cli": "11.0.0"
+  },
+  "peerDependencies": {},
+  "volta": {
+    "node": "20.19.4"
+  }
+}

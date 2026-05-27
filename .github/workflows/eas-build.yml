@@ -1,0 +1,27 @@
+name: EAS Build Placeholder
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: EAS build profile
+        required: true
+        default: preview
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: vars.EAS_PROJECT_CONFIGURED == 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.19.4
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: npm install --global eas-cli
+      - run: eas build --profile "${{ inputs.profile }}" --non-interactive
+        working-directory: projects/client
+        env:
+          EXPO_TOKEN: "${{ secrets.EXPO_TOKEN }}"

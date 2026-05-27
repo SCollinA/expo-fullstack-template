@@ -1,0 +1,33 @@
+{
+  "name": "@acme/scripts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "description": "Template project.",
+  "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": "20.19.4",
+    "pnpm": "10.28.1"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --build",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist && tsc --build --clean",
+    "nuke": "rm -rf node_modules",
+    "imports:check": "node --import ./dist/src/checks.js imports",
+    "index:generate": "node --import ./dist/src/checks.js index",
+    "versions:check": "node --import ./dist/src/checks.js versions"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "25.1.0",
+    "glob": "13.0.0",
+    "semver": "7.7.3"
+  },
+  "volta": {
+    "node": "20.19.4"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@acme/worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "description": "Template project.",
+  "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": "20.19.4",
+    "pnpm": "10.28.1"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "node dist/src/main.js",
+    "build": "tsc --build",
+    "clean": "rm -rf dist && tsc --build --clean",
+    "dev": "nodemon",
+    "nuke": "rm -rf node_modules"
+  },
+  "dependencies": {
+    "@acme/cache": "workspace:*",
+    "@acme/database": "workspace:*",
+    "@acme/jobs": "workspace:*",
+    "@acme/types": "workspace:*",
+    "@acme/utils": "workspace:*",
+    "bullmq": "5.67.2"
+  },
+  "devDependencies": {},
+  "volta": {
+    "node": "20.19.4"
+  }
+}

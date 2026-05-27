@@ -1,0 +1,15 @@
+name: Cloudflare Pages Placeholder
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: vars.CLOUDFLARE_PROJECT_CONFIGURED == 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/pages-action@v1
+        with:
+          apiToken: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+          accountId: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
+          projectName: "${{ vars.CLOUDFLARE_PAGES_PROJECT }}"
+          directory: cloudflare-pages/client

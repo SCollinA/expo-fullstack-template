@@ -1,0 +1,10 @@
+// Shared React Jest setup with safe template defaults.
+process.env.EXPO_PUBLIC_ENVIRONMENT ??= "development"
+process.env.EXPO_PUBLIC_API_HOST ??= "http://localhost"
+process.env.EXPO_PUBLIC_API_KEY ??= "test-api-key"
+process.env.EXPO_PUBLIC_API_PORT ??= "3000"
+process.env.EXPO_PUBLIC_AUTH_AUDIENCE ??= "test-audience"
+process.env.EXPO_PUBLIC_AUTH_DOMAIN ??= "test.auth.local"
+process.env.EXPO_PUBLIC_AUTH_CLIENT_ID ??= "test-client-id"
+process.env.EXPO_PUBLIC_REVENUECAT_APPLE_API_KEY ??= "test-apple-key"
+process.env.EXPO_PUBLIC_REVENUECAT_GOOGLE_API_KEY ??= "test-google-key"

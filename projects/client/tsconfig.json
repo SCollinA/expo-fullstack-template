@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "types": ["expo", "jest", "node"]
+  },
+  "extends": ["../../tsconfig.react.json", "expo/tsconfig.base"],
+  "include": ["**/*.ts", "**/*.tsx"],
+  "references": [
+    {
+      "path": "../../packages/components"
+    },
+    {
+      "path": "../../packages/types"
+    },
+    {
+      "path": "../../packages/utils"
+    }
+  ]
+}

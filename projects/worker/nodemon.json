@@ -1,0 +1,13 @@
+{
+  "exec": "pnpm --dir ../.. --filter @acme/worker... exec tsc --noEmit --pretty false --project tsconfig.json && node --enable-source-maps --inspect=9230 --import ./ts-node-register.mjs --import ./src/instrument.ts src/main.ts",
+  "watch": [
+    "src",
+    "../../packages/cache/src",
+    "../../packages/database/src",
+    "../../packages/jobs/src",
+    "../../packages/types/src",
+    "../../packages/utils/src"
+  ],
+  "ext": "ts",
+  "restartable": "rs"
+}

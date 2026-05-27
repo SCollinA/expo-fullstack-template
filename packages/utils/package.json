@@ -1,0 +1,33 @@
+{
+  "name": "@acme/utils",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "description": "Template workspace package.",
+  "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": "20.19.4",
+    "pnpm": "10.28.1"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --build",
+    "clean": "rm -rf dist && tsc --build --clean",
+    "dev": "tsc --watch",
+    "nuke": "rm -rf node_modules"
+  },
+  "dependencies": {
+    "@date-fns/tz": "1.4.1",
+    "date-fns": "4.1.0",
+    "lodash": "4.17.23"
+  },
+  "devDependencies": {
+    "@types/lodash": "4.17.23"
+  },
+  "peerDependencies": {},
+  "volta": {
+    "node": "20.19.4"
+  }
+}

@@ -1,0 +1,13 @@
+name: Release Placeholder
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to prepare
+        required: true
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Prepare release ${{ inputs.version }} with your preferred release tooling."
